@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<!-- ╔══════════════════╗
+     ║  Created by G/C  ║
+     ╚══════════════════╝ -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Insights + Scout — Business Intelligence for Real Operators</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+<!-- ── Nav ──────────────────────────────────────────────── -->
+<nav class="topnav">
+  <div class="nav-logo">
+    <div class="logo-box">IS</div>
+    <div class="logo-text">
+      <span class="logo-name">INSIGHTS + SCOUT</span>
+      <span class="logo-sub">by Plictor</span>
+    </div>
+  </div>
+  <div id="nav-badge" class="nav-badge hidden"></div>
+</nav>
+
+<!-- ── Tool (main screen) ────────────────────────────────── -->
+<div id="tool-screen" class="screen hidden">
+
+  <!-- Tool tabs -->
+  <div class="tool-tabs">
+    <button class="tool-tab active" data-tool="scout" onclick="switchTool('scout')">
+      <span class="tab-icon">🗺</span>
+      <span>Scout</span>
+      <span class="tab-desc">Map your competition</span>
+    </button>
+    <button class="tool-tab" data-tool="insights" onclick="switchTool('insights')">
+      <span class="tab-icon">📊</span>
+      <span>Insights</span>
+      <span class="tab-desc">Analyze your performance</span>
+    </button>
+  </div>
+
+  <!-- Scout Panel -->
+  <div id="scout-panel" class="tool-panel">
+    <div class="panel-inner">
+      <div class="panel-header">
+        <h2>Scout</h2>
+        <p>Enter your business details and we'll map every nearby competitor, find market gaps, and tell you exactly how to position yourself to win.</p>
+      </div>
+      <div class="input-grid">
+        <div class="field">
+          <label>Your Business Name</label>
+          <input type="text" id="scout-name" placeholder="e.g. Tony's Pizza" />
+        </div>
+        <div class="field">
+          <label>Business Type</label>
+          <input type="text" id="scout-type" placeholder="e.g. pizza restaurant, hair salon, gym..." />
+        </div>
+        <div class="field full">
+          <label>Location</label>
+          <input type="text" id="scout-location" placeholder="e.g. Austin TX, 123 Main St Chicago, Brooklyn NY" />
+        </div>
+      </div>
+      <button class="run-btn" id="scout-btn" onclick="runScout()">
+        <span id="scout-btn-text">Run Scout Analysis</span>
+        <span id="scout-spin" class="spinner hidden"></span>
+      </button>
+    </div>
+
+    <!-- Scout Results -->
+    <div id="scout-results" class="results-area hidden"></div>
+  </div>
+
+  <!-- Insights Panel -->
+  <div id="insights-panel" class="tool-panel hidden">
+    <div class="panel-inner">
+      <div class="panel-header">
+        <h2>Insights</h2>
+        <p>Paste any business data — revenue numbers, customer counts, review scores, monthly stats, whatever you've got. We'll analyze it and tell you what's actually happening.</p>
+      </div>
+      <div class="field">
+        <label>Business Name</label>
+        <input type="text" id="insights-name" placeholder="e.g. Tony's Pizza" />
+      </div>
+      <div class="field" style="margin-top:16px;">
+        <label>Your Business Data &amp; Metrics</label>
+        <textarea id="insights-text" placeholder="Paste anything — revenue, sales, customer feedback, review summaries, weekly numbers, goals vs actuals. The more context, the sharper the analysis.&#10;&#10;Example:&#10;Revenue this month: $28,400 (down from $32,100 last month)&#10;New customers: 47&#10;Repeat customers: 89&#10;Google rating: 4.2 (was 4.5 six months ago)&#10;Top complaint: wait times"></textarea>
+        <span id="insights-wc" class="wc">0 words</span>
+      </div>
+      <button class="run-btn" id="insights-btn" onclick="runInsights()">
+        <span id="insights-btn-text">Run Insights Analysis</span>
+        <span id="insights-spin" class="spinner hidden"></span>
+      </button>
+    </div>
+
+    <!-- Insights Results -->
+    <div id="insights-results" class="results-area hidden"></div>
+  </div>
+
+</div>
+
+<!-- ── Upgrade Wall ──────────────────────────────────────── -->
+<div id="upgrade-wall" class="upgrade-wall hidden">
+  <div class="upgrade-card">
+    <div class="upgrade-logo">IS</div>
+    <h2>Insights + Scout</h2>
+    <p class="upgrade-tagline">Business intelligence for operators who want the full picture — not just the pretty one.</p>
+    <div class="upgrade-features">
+      <div class="uf-item">
+        <div class="uf-icon">🗺</div>
+        <div>
+          <div class="uf-label">Scout</div>
+          <div class="uf-desc">Map every competitor within 3km. Find gaps. Know exactly how to position yourself.</div>
+        </div>
+      </div>
+      <div class="uf-item">
+        <div class="uf-icon">📊</div>
+        <div>
+          <div class="uf-label">Insights</div>
+          <div class="uf-desc">Paste your numbers. Get a plain English performance digest — trends, anomalies, action items.</div>
+        </div>
+      </div>
+    </div>
+    <div class="upgrade-price">
+      <span class="up-amount">$59</span>
+      <span class="up-period">one time · no subscription</span>
+    </div>
+    <button class="upgrade-btn" onclick="startCheckout()">Get Access — $59</button>
+    <p class="upgrade-sub">Secure checkout via Stripe · Instant access after payment</p>
+  </div>
+</div>
+
+<!-- ── Activation Banner ────────────────────────────────── -->
+<div id="activation-banner" class="activation-banner hidden">
+  Insights + Scout unlocked. Welcome aboard.
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
